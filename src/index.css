@@ -18,3 +18,74 @@ button {
   background: #f9a8d4;
   color: #881337;
 }
+
+@keyframes rakhiPetalFall {
+  0% {
+    transform: translate3d(0, -50px, 0) rotate(0deg);
+  }
+
+  25% {
+    transform: translate3d(25px, 28vh, 0) rotate(120deg);
+  }
+
+  50% {
+    transform: translate3d(-15px, 55vh, 0) rotate(240deg);
+  }
+
+  75% {
+    transform: translate3d(20px, 82vh, 0) rotate(360deg);
+  }
+
+  100% {
+    transform: translate3d(0, 115vh, 0) rotate(480deg);
+  }
+}
+
+.rakhi-petal {
+  animation-name: rakhiPetalFall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform;
+}
+
+@keyframes rakhiPetalFall {
+  0% {
+    transform: translate3d(0, -50px, 0) rotate(0deg);
+  }
+
+  25% {
+    transform: translate3d(25px, 28vh, 0) rotate(120deg);
+  }
+
+  50% {
+    transform: translate3d(-15px, 55vh, 0) rotate(240deg);
+  }
+
+  75% {
+    transform: translate3d(20px, 82vh, 0) rotate(360deg);
+  }
+
+  100% {
+    transform: translate3d(0, 115vh, 0) rotate(480deg);
+  }
+}
+
+.rakhi-petal {
+  animation-name: rakhiPetalFall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform;
+  pointer-events: none;
+}
+
+@media (max-width: 640px) {
+  .rakhi-petal:nth-child(even) {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rakhi-petal {
+    animation: none !important;
+  }
+}

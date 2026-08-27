@@ -6,8 +6,6 @@ import {
   ChevronDown,
   Gift,
   Heart,
-  Music,
-  Music2,
   RotateCcw,
   Share2,
   Sparkles,
@@ -73,12 +71,12 @@ const hampers = [
    FALLING PETALS
 ========================================================= */
 
-const petals = Array.from({ length: 24 }, (_, index) => ({
+const petals = Array.from({ length: 8 }, (_, index) => ({
   id: index,
   left: `${(index * 17 + 5) % 100}%`,
-  delay: (index % 9) * 0.65,
-  duration: 7 + (index % 6),
-  size: 9 + (index % 5) * 3,
+  delay: (index % 5) * 1.2,
+  duration: 10 + (index % 4),
+  size: 9 + (index % 4) * 3,
 }));
 
 function FloatingBackground() {
@@ -116,34 +114,28 @@ function FloatingBackground() {
       {/* Falling Petals */}
 
       {petals.map((petal) => (
-        <motion.span
-          key={petal.id}
-          className="
-          absolute top-[-40px]
-          block
-          rounded-[70%_30%_70%_30%]
-          bg-gradient-to-br
-          from-pink-300 to-rose-500
-          opacity-40
-          "
-          style={{
-            left: petal.left,
-            width: petal.size,
-            height: petal.size * 1.4,
-          }}
-          animate={{
-            y: ["0vh", "110vh"],
-            x: [0, 35, -20, 25],
-            rotate: [0, 180, 360, 540],
-          }}
-          transition={{
-            duration: petal.duration,
-            delay: petal.delay,
-            repeat: Infinity,
-            ease: "linear",
-          }}
-        />
-      ))}
+  <span
+    key={petal.id}
+    className="
+      rakhi-petal
+      absolute
+      top-[-40px]
+      block
+      rounded-[70%_30%_70%_30%]
+      bg-gradient-to-br
+      from-pink-300
+      to-rose-500
+      opacity-40
+    "
+    style={{
+      left: petal.left,
+      width: `${petal.size}px`,
+      height: `${petal.size * 1.4}px`,
+      animationDelay: `${petal.delay}s`,
+      animationDuration: `${petal.duration}s`,
+    }}
+  />
+))}
     </div>
   );
 }
@@ -151,6 +143,34 @@ function FloatingBackground() {
 /* =========================================================
    JOURNEY MAP
 ========================================================= */
+
+const journeySteps = [
+  {
+    number: 1,
+    title: "Rakhi",
+    subtitle: "Begin",
+  },
+  {
+    number: 2,
+    title: "Message",
+    subtitle: "From Heart",
+  },
+  {
+    number: 3,
+    title: "Wishes",
+    subtitle: "For You",
+  },
+  {
+    number: 4,
+    title: "Surprise",
+    subtitle: "A Gift",
+  },
+  {
+    number: 5,
+    title: "Final Wish",
+    subtitle: "With Love",
+  },
+];
 
 function JourneyMap({ stage }) {
 
@@ -603,59 +623,23 @@ const [hamperSequenceDone, setHamperSequenceDone] = useState(false);
    JOURNEY / ROADMAP
 ========================================================= */
 
-const journeySteps = [
-  {
-    number: 1,
-    title: "Rakhi",
-    subtitle: "Begin",
-  },
-  {
-    number: 2,
-    title: "Message",
-    subtitle: "From Heart",
-  },
-  {
-    number: 3,
-    title: "Wishes",
-    subtitle: "For You",
-  },
-  {
-    number: 4,
-    title: "Surprise",
-    subtitle: "A Gift",
-  },
-  {
-    number: 5,
-    title: "Final Wish",
-    subtitle: "With Love",
-  },
-];
+/* =======================================================
+   HAMPER NAVIGATION
+======================================================= */
 
-useEffect(() => {
-  if (!giftOpened) return;
+const nextHamper = () => {
+  if (hamperIndex < hampers.length - 1) {
+    setHamperIndex((current) => current + 1);
+  } else {
+    setStage("final");
+  }
+};
 
-  setHamperIndex(0);
-  setHamperSequenceDone(false);
-
-  const interval = setInterval(() => {
-    setHamperIndex((current) => {
-      if (current === hampers.length - 1) {
-        clearInterval(interval);
-
-        setTimeout(() => {
-          setHamperSequenceDone(true);
-        }, 3000);
-
-        return current;
-      }
-
-      return current + 1;
-    });
-  }, 3000);
-
-  return () => clearInterval(interval);
-}, [giftOpened]);
-
+const previousHamper = () => {
+  if (hamperIndex > 0) {
+    setHamperIndex((current) => current - 1);
+  }
+};
   /* =======================================================
      QUOTE NAVIGATION
   ======================================================= */
@@ -757,28 +741,21 @@ useEffect(() => {
 
     {/* BACKGROUND GLOW */}
 
-    <motion.div
-      animate={{
-        scale: [1, 1.15, 1],
-        opacity: [0.3, 0.55, 0.3],
-      }}
-      transition={{
-        duration: 4,
-        repeat: Infinity,
-      }}
-      className="
-        pointer-events-none
-        absolute
-        left-1/2 top-1/2
-        h-[450px] w-[450px]
-        -translate-x-1/2 -translate-y-1/2
-        rounded-full
-        bg-pink-300/40
-        blur-[100px]
-        md:h-[650px]
-        md:w-[650px]
-      "
-    />
+    <div
+  className="
+    pointer-events-none
+    absolute
+    left-1/2 top-1/2
+    h-[350px] w-[350px]
+    -translate-x-1/2 -translate-y-1/2
+    rounded-full
+    bg-pink-300/30
+    blur-[60px]
+    md:h-[500px]
+    md:w-[500px]
+    md:blur-[80px]
+  "
+/>
 
     <div
       className="
@@ -844,8 +821,8 @@ useEffect(() => {
           "
         >
           {giftOpened
-            ? "Sit back and enjoy — each little surprise will appear automatically."
-            : "Something special is waiting inside. Tap the gift box to unwrap it."}
+  ? "Take your time and open each little surprise made especially for you."
+  : "Something special is waiting inside. Tap the gift box to unwrap it."}
         </p>
 
       </motion.div>
@@ -1138,25 +1115,22 @@ useEffect(() => {
               key={`hamper-${hamperIndex}`}
 
               initial={{
-                opacity: 0,
-                x: 150,
-                scale: 0.75,
-                filter: "blur(12px)",
-              }}
+  opacity: 0,
+  x: 80,
+  scale: 0.9,
+}}
 
-              animate={{
-                opacity: 1,
-                x: 0,
-                scale: 1,
-                filter: "blur(0px)",
-              }}
+animate={{
+  opacity: 1,
+  x: 0,
+  scale: 1,
+}}
 
-              exit={{
-                opacity: 0,
-                x: -150,
-                scale: 0.85,
-                filter: "blur(8px)",
-              }}
+exit={{
+  opacity: 0,
+  x: -80,
+  scale: 0.95,
+}}
 
               transition={{
                 duration: 0.75,
@@ -1213,18 +1187,8 @@ useEffect(() => {
                   LARGE IMAGE
               =========================== */}
 
-              <motion.div
-                animate={{
-                  y: [0, -12, 0],
-                }}
-
-                transition={{
-                  duration: 3,
-                  repeat: Infinity,
-                  ease: "easeInOut",
-                }}
-
-                className="
+              <div
+  className="
                   relative
                   z-20
 
@@ -1273,7 +1237,7 @@ useEffect(() => {
                   "
                 />
 
-              </motion.div>
+              </div>
 
 
               {/* ===========================
@@ -1378,31 +1342,38 @@ useEffect(() => {
                   "
                 >
 
-                  {hampers.map((_, index) => (
+                  {/* DOTS */}
 
-                    <motion.span
-                      key={index}
+<div
+  className="
+    mt-4
+    flex
+    items-center
+    justify-center
+    gap-2
+  "
+>
+  {hampers.map((_, index) => (
+    <button
+      key={index}
+      type="button"
+      onClick={() => setHamperIndex(index)}
+      aria-label={`Open surprise ${index + 1}`}
+      className={`
+        h-[7px]
+        rounded-full
+        transition-all
+        duration-300
 
-                      animate={{
-                        width:
-                          index === hamperIndex
-                            ? 34
-                            : 9,
-                      }}
-
-                      className={`
-                        h-[7px]
-                        rounded-full
-
-                        ${
-                          index === hamperIndex
-                            ? "bg-rose-600"
-                            : "bg-rose-300"
-                        }
-                      `}
-                    />
-
-                  ))}
+        ${
+          index === hamperIndex
+            ? "w-[34px] bg-rose-600"
+            : "w-[9px] bg-rose-300 hover:bg-rose-400"
+        }
+      `}
+    />
+  ))}
+</div>
 
                 </div>
 
@@ -1624,25 +1595,106 @@ useEffect(() => {
 
         ) : !hamperSequenceDone ? (
 
-          <motion.p
-            initial={{
-              opacity: 0,
-            }}
+  <motion.div
+    initial={{
+      opacity: 0,
+      y: 10,
+    }}
+    animate={{
+      opacity: 1,
+      y: 0,
+    }}
+    className="
+      flex
+      items-center
+      justify-center
+      gap-3
+    "
+  >
 
-            animate={{
-              opacity: 1,
-            }}
+    {/* PREVIOUS */}
 
-            className="
-              text-sm
-              font-semibold
-              text-[#8b3155]
-            "
-          >
-            Your surprises are opening automatically ✨
-          </motion.p>
+    {hamperIndex > 0 && (
+      <motion.button
+        type="button"
+        onClick={previousHamper}
+        whileHover={{
+          scale: 1.05,
+          x: -3,
+        }}
+        whileTap={{
+          scale: 0.95,
+        }}
+        className="
+          inline-flex
+          items-center
+          gap-2
 
-        ) : (
+          rounded-full
+
+          border
+          border-rose-200
+
+          bg-white
+
+          px-6
+          py-3.5
+
+          font-bold
+          text-rose-600
+
+          shadow-lg
+        "
+      >
+        <ArrowLeft size={18} />
+
+        Previous
+      </motion.button>
+    )}
+
+
+    {/* NEXT / FINISH */}
+
+    <motion.button
+      type="button"
+      onClick={nextHamper}
+      whileHover={{
+        scale: 1.05,
+        x: 3,
+      }}
+      whileTap={{
+        scale: 0.95,
+      }}
+      className="
+        inline-flex
+        items-center
+        gap-2
+
+        rounded-full
+
+        bg-gradient-to-r
+        from-pink-600
+        to-rose-600
+
+        px-7
+        py-3.5
+
+        font-bold
+        text-white
+
+        shadow-[0_15px_35px_rgba(225,29,72,0.3)]
+      "
+    >
+      {hamperIndex === hampers.length - 1
+        ? "Finish Surprises"
+        : "Next Surprise"}
+
+      <ArrowRight size={18} />
+    </motion.button>
+
+  </motion.div>
+
+) : (
 
           <motion.button
             initial={{
@@ -1976,19 +2028,21 @@ useEffect(() => {
                     <img
   src="/images/rakhi-1.png"
   alt="Beautiful Rakhi"
+  fetchPriority="high"
+  decoding="async"
   className="
-  relative
-  flex
-  h-40 w-[360px]
-  max-w-[95vw]
-  items-center
-  justify-center
+    relative
+    flex
+    h-40 w-[360px]
+    max-w-[95vw]
+    items-center
+    justify-center
 
-  sm:h-52 sm:w-[600px]
-  md:h-60 md:w-[800px]
-  lg:h-64 lg:w-[1000px]
-  xl:h-72 xl:w-[1150px]
-"
+    sm:h-52 sm:w-[600px]
+    md:h-60 md:w-[800px]
+    lg:h-64 lg:w-[1000px]
+    xl:h-72 xl:w-[1150px]
+  "
 />
 
                     {/* SPARKLES */}
@@ -2170,21 +2224,22 @@ useEffect(() => {
   "
 >
   <img
-    src="/images/rakhi-2.png"
-    alt="Rakhi"
-    className="
-      h-full w-full
-      object-contain
-      drop-shadow-[0_0_50px_rgba(244,63,94,0.6)]
-    "
-  />
+  src="/images/rakhi-2.png"
+  alt="Rakhi"
+  decoding="async"
+  className="
+    h-full w-full
+    object-contain
+    drop-shadow-[0_0_50px_rgba(244,63,94,0.6)]
+  "
+/>
 </motion.div>
 
               {/* EXPLODING SPARKLES */}
 
               {Array.from({
-                length: 14,
-              }).map((_, i) => (
+  length: 8,
+}).map((_, i) => (
 
                 <motion.div
                   key={i}
